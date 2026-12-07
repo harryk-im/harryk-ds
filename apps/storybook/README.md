@@ -106,7 +106,7 @@ pnpm build
 
 ### Node.js 및 pnpm 버전
 
-Vercel 프로젝트에서 Node.js 24를 선택하고, 루트 `package.json`의 `packageManager` 버전을 사용하도록 Corepack을 활성화해요.
+Vercel에서는 루트 `package.json`의 `engines.node`에 따라 Node.js 26을 사용해요. `packageManager`에 지정된 pnpm 버전을 사용하도록 Corepack을 활성화해요.
 
 ```
 ENABLE_EXPERIMENTAL_COREPACK=1

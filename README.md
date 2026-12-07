@@ -36,9 +36,10 @@ harryk-ds/
 
 ### 1. 의존성 설치
 
-루트 `package.json`의 `packageManager`에 지정된 pnpm 버전을 사용해요.
+`nvm install`은 `.nvmrc`에 지정된 Node.js 26 계열을 설치해요. 지원 범위(`>=26.13.1 <27`)와 pnpm 버전은 루트 `package.json`에서 관리해요.
 
 ```bash
+nvm install
 pnpm install
 ```
 
@@ -186,7 +187,7 @@ pnpm clean              # 빌드 파일 및 node_modules 정리
 - **린터/포맷터**: Biome 2.2
 - **Git Hooks**: Husky 9
 - **CI/CD**: GitHub Actions
-- **Node.js**: 24
+- **Node.js**: 26 LTS (`>=26.13.1 <27`)
 
 ## 🚀 배포 (maintainer only)
 
@@ -228,11 +229,9 @@ pnpm clean              # 빌드 파일 및 node_modules 정리
    - Output Directory: `apps/storybook/storybook-static`
    - Root Directory: `/`
 
-3. **환경 변수** (필요시)
+3. **런타임 설정**
 
-   ```
-   NODE_VERSION=24
-   ```
+   - [Storybook의 Node.js 및 pnpm 설정](apps/storybook/README.md#nodejs-및-pnpm-버전)을 적용해요.
 
 ### npm 패키지 배포
 
@@ -273,7 +272,7 @@ GitHub Actions를 통해 자동화된 CI/CD 파이프라인이 구성되어 있�
 **특징**:
 
 - ✅ 의존성 캐싱으로 빌드 시간 단축
-- ✅ Node.js 24.12.0 환경에서 실행
+- ✅ 루트 `package.json`의 `engines.node` 범위에서 실행
 - ✅ 병렬 처리로 효율적인 CI 실행
 - ✅ PR에서 자동 실패 방지 (`exitZeroOnChanges`)
 

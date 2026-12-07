@@ -195,7 +195,7 @@ Figma·Token Studio 에서는 `packages/ui/tokens.json` 을 가져다 쓰면 돼
 
 ### 요구사항
 
-- Node.js 24+
+- Node.js 26 LTS (`>=26.13.1 <27`)
 - pnpm 12 (루트 `package.json`에 지정된 버전)
 
 ### 로컬 개발
