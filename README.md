@@ -36,6 +36,8 @@ harryk-ds/
 
 ### 1. 의존성 설치
 
+루트 `package.json`의 `packageManager`에 지정된 pnpm 버전을 사용해요.
+
 ```bash
 pnpm install
 ```
@@ -177,7 +179,7 @@ pnpm clean              # 빌드 파일 및 node_modules 정리
 - **언어**: TypeScript 5.9
 - **UI 라이브러리**: React 19
 - **빌드 도구**: Vite 7
-- **패키지 매니저**: pnpm 10 (workspace)
+- **패키지 매니저**: pnpm 12 (workspace)
 - **CSS-in-JS**: Vanilla Extract (UI 패키지)
 - **애니메이션**: Framer Motion 11 (Motion 패키지)
 - **문서화**: Storybook 8 + Chromatic

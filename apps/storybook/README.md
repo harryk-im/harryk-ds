@@ -104,10 +104,12 @@ pnpm build
 3. **Root Directory**: `/`
 4. **Install Command**: `pnpm install`
 
-### 환경 변수 (선택사항)
+### Node.js 및 pnpm 버전
+
+Vercel 프로젝트에서 Node.js 24를 선택하고, 루트 `package.json`의 `packageManager` 버전을 사용하도록 Corepack을 활성화해요.
 
 ```
-NODE_VERSION=20
+ENABLE_EXPERIMENTAL_COREPACK=1
 ```
 
 ## 🎨 스토리 작성 가이드

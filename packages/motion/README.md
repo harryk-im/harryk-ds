@@ -170,7 +170,7 @@ Framer Motion의 `HTMLMotionProps`를 상속하므로 모든 motion props를 사
 ### 요구사항
 
 - Node.js 24+
-- pnpm 8+
+- pnpm 12 (루트 `package.json`에 지정된 버전)
 
 ### 로컬 개발
 
