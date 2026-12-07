@@ -6,16 +6,17 @@
 
 ## 정보 로딩 우선순위 (Strict Implementation)
 
-AI는 토큰 효율을 위해 평상시에는 아래의 **[인라인 요약]**을 활용하지만, 다음 상황에서는 반드시 `view_file` 도구를 사용해 **원본 파일**을 읽어야 합니다.
+평상시에는 아래의 **인라인 요약**을 활용해요. 다음 상황에서는 현재 환경에서 사용할 수 있는 파일 읽기 수단으로 **링크된 원본 파일**을 읽으세요.
 
-### 1. 원본 파일 호출 필수 상황 (Deep Dive)
+### 1. 원본 파일을 읽어야 하는 상황 (Deep Dive)
 
-- **Implementation**: 신규 컴포넌트 생성, 핵심 비즈니스 로직 구현, 디자인 토큰 추가·수정 시 (`developer.md`)
-- **Refactoring**: 폴더 구조 변경이나 대규모 코드 개선 시 (`architecture.md`)
-- **User Messaging**: 에러 메시지, 안내 문구 등 사용자가 직접 읽는 문구를 작성할 때 (`writer.md` 내의 예시 표 확인 필수)
-- **Review & Recall**: 복잡한 위험 분석(`challenger.md`)이나 정밀한 회고(`retrospective.md`)가 필요한 작업
-- **Testing**: 테스트를 작성하거나 검증 범위를 정의할 때 (`tester.md` 내의 레이어 경계·검증 대상별 지침 확인 필수)
-- **Verification**: 코드·파일을 생성·변경한 작업을 마무리할 때, 검증 게이트의 정확한 명령과 절차 확인 (`verifier.md`)
+- **Implementation**: 신규 컴포넌트 생성, 핵심 비즈니스 로직 구현, 디자인 토큰 추가·수정 시 [개발 지침](./developer.md)을 읽어요.
+- **Refactoring**: 폴더 구조 변경이나 대규모 코드 개선 시 [아키텍처 가이드](../architecture.md)를 읽어요.
+- **User Messaging**: 에러 메시지나 안내 문구처럼 사용자가 직접 읽는 문구를 작성할 때 [라이팅 지침](./writer.md)의 예시 표를 확인해요.
+- **Documentation**: JSDoc이나 Storybook 스토리를 작성·수정할 때 [문서화 페르소나](./documenter.md)와 [문서화 스펙](../specs/documentation.md)을 읽어요.
+- **Review & Recall**: 복잡한 위험 분석에는 [리뷰 지침](./challenger.md)을, 정밀한 회고에는 [회고 지침](./retrospective.md)을 읽어요.
+- **Testing**: 테스트를 작성하거나 검증 범위를 정할 때 [테스트 지침](./tester.md)에서 레이어 경계와 대상별 규약을 확인해요.
+- **Verification**: 코드나 파일을 생성·변경한 작업을 마무리할 때 [검증 지침](./verifier.md)에서 실행할 명령과 절차를 확인해요.
 
 ### 2. 요약본 활용 가능 상황 (Fast Path)
 
