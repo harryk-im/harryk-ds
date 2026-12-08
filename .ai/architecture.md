@@ -26,7 +26,9 @@ harryk-ds/
 | **스타일** | Vanilla Extract |
 | **애니메이션** | Framer Motion |
 | **린트/포맷** | Biome |
+| **테스트** | Vitest · Testing Library · vitest-axe |
 | **문서화** | Storybook |
+| **시각 회귀** | Chromatic (Storybook 기반) |
 | **릴리즈** | Changesets |
 
 ---
@@ -39,6 +41,7 @@ harryk-ds/
 - **디자인 토큰 표준**: [ui-tokens.md](./specs/ui-tokens.md)
 - **애니메이션 표준**: [motion.md](./specs/motion.md)
 - **문서화 표준**: [documentation.md](./specs/documentation.md)
+- **테스트 표준**: [testing.md](./specs/testing.md) (컴포넌트·토큰별 세부 규약으로 이어져요)
 
 ---
 
