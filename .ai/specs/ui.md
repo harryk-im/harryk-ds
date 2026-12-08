@@ -42,6 +42,23 @@ export interface Props extends React.HTMLAttributes<HTMLDivElement> {
 
 ---
 
+## 접근성 구현 요구사항
+
+컴포넌트는 처음부터 아래 요구사항을 지키도록 구현해요. 각 항목은 [컴포넌트 테스트 스펙](./testing-component.md)의 검증 범위(주로 ⑤ 접근성)와 짝을 이뤄요. 구현은 이 절을, 검증은 테스트 스펙을 따라요.
+
+| 대상 | 요구사항 | 대응하는 검증 |
+|---|---|---|
+| 시맨틱 요소 | `<button>`, `<a>`, `<h1>`~`<h6>` 같은 네이티브 요소를 먼저 써요. `role`로 흉내 내는 건 네이티브 요소로 표현할 수 없을 때만 해요. | ① 렌더링 & 시맨틱 |
+| 아이콘만 있는 버튼 | `aria-label`로 접근 가능한 이름을 붙이고, 안의 SVG에는 `aria-hidden="true"`를 붙여요. | ⑤ 접근 가능한 이름 |
+| 링크 | `href`가 있을 때만 `<a>`로 렌더해요. 이동 없이 동작만 한다면 `<button>`을 써요. | ⑤ 키보드 조작 |
+| 오버레이형 (모달 등) | `role="dialog"`와 `aria-modal="true"`를 붙이고, 제목을 `aria-labelledby`로 연결해요. 열리면 포커스를 안으로 옮기고, Tab이 배경으로 나가지 않게 가둬요. Escape로 닫히고, 닫히면 연 요소로 포커스를 돌려줘요. | ⑤ 포커스 관리 |
+| 포커스 표시 | 키보드 포커스는 `:focus-visible`로 눈에 보이게 해요. 대체 스타일 없이 `outline: none`만 두지 않아요. | ⑤ 키보드 조작 |
+| 상태 표현 | `aria-busy`·`aria-expanded`·`aria-pressed` 같은 상태는 실제 props와 함께 바뀌어요. 장식용 요소에는 `aria-hidden="true"`를 붙여요. | ⑤ ARIA 상태의 진실성 |
+| 아이콘 색 | SVG의 `fill`·`stroke` 기본값은 `currentColor`로 둬서 부모의 `color`를 따르게 해요. | 외형이라 Storybook에서 확인해요 |
+| props·ref 전달 | `ref`, `className`, 나머지 `...props`는 같은 루트 요소로 전달해요. 소비자가 넘긴 `role`이나 `aria-*`가 엉뚱한 요소에 붙지 않게 해요. | ④ 계약 유지 |
+
+---
+
 ## 스타일링 (Vanilla Extract)
 
 ### 1. oklch 색상 토큰
