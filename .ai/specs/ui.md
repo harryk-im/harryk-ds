@@ -53,18 +53,31 @@ export interface Props extends React.HTMLAttributes<HTMLDivElement> {
 > 램프 체계, 새 색상 추가 방법, 생성 파이프라인(`pnpm build:colors`)이 정리돼 있어요.
 > 이미 있는 토큰을 가져다 쓰기만 한다면 이 절만으로 충분해요.
 
-### 2. recipe 패턴
+### 2. 크기·간격·타이포 토큰
+여백·모서리·글자 크기·굵기도 색상처럼 토큰을 사용해요. 아래 용도에는 px 값을 직접 쓰지 않아요.
+
+| 용도 | 토큰 | 위치 |
+|---|---|---|
+| 여백·간격 (`padding`, `gap`, `margin`) | `SPACING` | `packages/ui/src/styles/tokens/spacing.ts` |
+| 모서리 (`borderRadius`) | `RADII` | `packages/ui/src/styles/tokens/radii.ts` |
+| 글자 크기 + 줄 높이 | `getTypography(size)` | `packages/ui/src/styles/foundation/font.ts` |
+| 글자 굵기 | `FONT_WEIGHTS` | `packages/ui/src/styles/tokens/typography.ts` |
+
+- `getTypography`는 `fontSize`와 `lineHeight`를 쌍으로 돌려줘요. 글자 크기만 따로 지정하지 말고 스프레드로 함께 적용해요.
+- 필요한 값이 토큰에 없다면 하드코딩하지 말고 토큰 추가부터 검토해요. 토큰 체계는 [개발 지침](../personas/developer.md)을 따라요.
+
+### 3. recipe 패턴
 컴포넌트의 변형(Variants)은 `recipe` 함수를 이용해 선언적으로 관리해요. 이때, 타입 추론 최적화와 가독성을 위해 스타일 객체를 `as const`로 먼저 선언하는 패턴을 권장해요.
 
 ```typescript
 // {name}.css.ts
 import { recipe } from "@vanilla-extract/recipes";
-import { COLORS } from "../../styles";
+import { COLORS, FONT_WEIGHTS, getTypography, RADII, SPACING } from "../../styles";
 
 // 1. 스타일 객체를 as const로 별도 선언
 export const buttonBase = {
   transition: '0.2s',
-  borderRadius: '8px',
+  borderRadius: RADII.md,
   cursor: 'pointer',
 } as const;
 
@@ -79,15 +92,15 @@ export const myStyle = recipe({
   variants: {
     color: buttonColor,
     size: {
-      sm: { fontSize: '12px' },
-      md: { fontSize: '16px' },
+      sm: { padding: `${SPACING['3xs']} ${SPACING['2xs']}`, ...getTypography('xs') },
+      md: { padding: `${SPACING['2xs']} ${SPACING.sm}`, ...getTypography('md') },
     }
   },
   // 3. 복합 변형(Compound Variants) 처리
   compoundVariants: [
     {
       variants: { color: 'primary', size: 'sm' },
-      style: { fontWeight: 'bold' }
+      style: { fontWeight: FONT_WEIGHTS.bold }
     }
   ],
   defaultVariants: {
