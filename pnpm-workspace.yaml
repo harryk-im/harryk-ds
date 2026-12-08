@@ -1,3 +1,9 @@
 packages:
   - "packages/*"
   - "apps/*"
+
+engineStrict: true
+
+allowBuilds:
+  "@swc/core": true
+  esbuild: true
