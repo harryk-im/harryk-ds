@@ -46,16 +46,12 @@ export const modalContentStyle = recipe({
   },
 });
 
-/**
- * 영역(여백)과 글자색만 정해요. 글꼴·제목·닫기 버튼 배치는 사용처에서 children으로 직접 구성해요.
- */
 export const modalHeaderStyle = style({
   flexShrink: 0,
   marginBottom: SPACING["2xs"],
   color: COLORS.black,
 });
 
-/** 영역(여백·스크롤)과 글자색만 정해요. 글꼴은 사용처에서 children으로 직접 구성해요. */
 export const modalBodyStyle = style({
   flex: 1,
   minHeight: 0,
@@ -64,7 +60,6 @@ export const modalBodyStyle = style({
   color: COLORS.grey[900],
 });
 
-/** 영역(여백)과 글자색만 정해요. 글꼴·버튼 정렬·간격은 사용처에서 children으로 직접 구성해요. */
 export const modalFooterStyle = style({
   flexShrink: 0,
   marginTop: SPACING["lg"],

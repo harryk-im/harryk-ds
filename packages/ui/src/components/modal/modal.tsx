@@ -82,6 +82,8 @@ const useMissingNameWarning = (
  * - 배경 콘텐츠를 `inert`로 만들고 스크롤을 잠가요.
  * - Escape와 바깥 클릭으로 닫혀요. 모달이 겹치면 가장 위의 모달만 닫혀요.
  *
+ * 스크롤 잠금·Escape 닫기·바깥 클릭 닫기는 모달의 기본 동작이라 끌 수 없어요.
+ *
  * 모달 이름은 `aria-labelledby`나 `aria-label`로 직접 지정해요.
  * 지정하지 않으면 개발 모드에서 콘솔 경고를 보여줘요.
  *
@@ -94,9 +96,10 @@ const useMissingNameWarning = (
  * <Modal isOpen={isOpen} onClose={onClose} aria-labelledby={titleId}>
  *   <Modal.Header>
  *     <Heading id={titleId} as="h2" size="lg">안내</Heading>
- *     <Button onClick={onClose}>닫기</Button>
  *   </Modal.Header>
- *   <Modal.Body>내용이 들어가요.</Modal.Body>
+ *   <Modal.Body>
+ *     <Paragraph>내용이 들어가요.</Paragraph>
+ *   </Modal.Body>
  *   <Modal.Footer>
  *     <Button onClick={onClose}>확인</Button>
  *   </Modal.Footer>
@@ -145,15 +148,17 @@ const _ModalRoot = React.forwardRef<HTMLDivElement, ModalProps>(
 _ModalRoot.displayName = "Modal";
 
 /**
- * 모달의 상단 영역이에요. 배치만 맡고, 넣은 요소를 그대로 렌더링해요.
+ * 모달의 상단 영역이에요. 여백과 글자색만 정하고, 넣은 요소를 그대로 렌더링해요.
  *
- * 제목 의미·dialog 이름·닫기 버튼은 사용처 요구사항에 맞게 직접 조합해요.
+ * 제목 의미·dialog 이름·닫기 버튼과 그 배치는 사용처 요구사항에 맞게 직접 조합해요.
  *
  * @example
  * ```tsx
  * <Modal.Header>
- *   <Heading id={titleId} as="h2" size="lg">결제 정보</Heading>
- *   <Button onClick={onClose}>닫기</Button>
+ *   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+ *     <Heading id={titleId} as="h2" size="lg">결제 정보</Heading>
+ *     <Button color="grey" variant="weak" size="sm" onClick={onClose}>닫기</Button>
+ *   </div>
  * </Modal.Header>
  * ```
  */
@@ -168,7 +173,16 @@ const _ModalHeader = React.forwardRef<HTMLDivElement, ModalHeaderProps>(
 _ModalHeader.displayName = "Modal.Header";
 
 /**
- * 모달의 본문 영역이에요.
+ * 모달의 본문 영역이에요. 내용이 길면 이 영역만 스크롤되고 Header·Footer는 제자리에 남아요.
+ *
+ * 여백과 글자색만 정해요. 글꼴은 정하지 않으니 `Paragraph` 등으로 내용을 구성해요.
+ *
+ * @example
+ * ```tsx
+ * <Modal.Body>
+ *   <Paragraph>알림 설정을 변경할까요?</Paragraph>
+ * </Modal.Body>
+ * ```
  */
 const _ModalBody = React.forwardRef<HTMLDivElement, ModalBodyProps>(
   ({ className, children, ...props }, ref) => (
@@ -182,13 +196,12 @@ _ModalBody.displayName = "Modal.Body";
 
 /**
  * 모달의 하단 영역으로 주로 액션 버튼들을 배치해요.
- * 여백만 제공하고, 버튼 정렬과 간격은 children으로 직접 구성해요.
  *
  * @example
  * ```tsx
  * <Modal.Footer>
  *   <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
- *     <Button variant="weak" onClick={onClose}>취소</Button>
+ *     <Button color="grey" variant="weak" onClick={onClose}>취소</Button>
  *     <Button onClick={onConfirm}>확인</Button>
  *   </div>
  * </Modal.Footer>
