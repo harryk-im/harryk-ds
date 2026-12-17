@@ -17,6 +17,51 @@
 
 ---
 
+## 공개 범위 (Public · Internal)
+
+공개 API는 사용자와의 약속이에요. 한 번 공개하면 되돌리는 일이 곧 breaking change가 되니, **애매하면 비공개로 시작해요.**
+
+### 1. 폴더가 공개 여부를 정해요
+
+| 폴더 (`packages/ui/src/`) | 공개 여부 | 규칙 |
+|---|---|---|
+| `components/` · `hooks/` · `styles/` | 공개 | `src/index.ts`에서 export해요 |
+| `_internals/` | 비공개 | `src/index.ts`와 `package.json`의 `exports`에 **절대 추가하지 않아요**. `_` 접두사가 내부 전용임을 알려요 |
+| `assets/` | 비공개 | 컴포넌트 내부에서만 써요 |
+
+### 2. 공개 기준
+
+- **동작은 컴포넌트 prop으로 공개해요.** 스크롤 잠금·포커스 가두기 같은 구현 유틸 자체는 공개하지 않아요.
+- **훅은 사용자가 컴포넌트를 쓰려면 직접 호출해야 할 때만 공개해요.** (예: Modal을 제어하는 `useDisclosure`)
+- 비공개 유틸을 공개로 옮길 때는 JSDoc·테스트·사용 예시를 갖추고 changeset(minor)을 남겨요.
+- 메이저(1.0) 배포 전에는 쓰이지 않는 공개 유틸을 deprecate 단계 없이 삭제할 수 있어요. 삭제는 changeset에 명시해요.
+
+### 3. `_internals/`의 구성
+
+```
+_internals/
+├── hooks/   # React 훅 (use*)
+└── utils/   # React와 무관한 함수·모듈
+```
+
+- **파일명은 export 이름과 같은 camelCase예요.** (예: `useOverlayLayer.ts`, `overlayStack.ts`)
+- 테스트는 대상 파일 옆에 둬요. (예: `useScrollLock.test.ts`)
+- **hooks와 utils는 React 의존 여부로 나눠요.**
+  - `hooks/`: React 훅을 호출하거나 컴포넌트 생명주기에 묶이는 로직이에요. 훅으로 자연스러운 로직을 억지로 함수로 풀어 쓰지 않아요.
+  - `utils/`: React를 import하지 않고도 의미가 완결되는 DOM·상태 로직이에요. 모든 컴포넌트 인스턴스가 하나를 공유해야 하는 모듈 전역 상태(모달 쌓임 순서, 스크롤 잠금 카운트)는 훅 하나가 가질 수 없어서 여기에 둬요.
+  - 한 훅에서만 쓰는 작은 헬퍼는 따로 파일을 만들지 않고 그 훅 파일 안에 둬요.
+
+### 4. 개발 모드 경고
+
+타입으로 막을 수 없는 잘못된 사용(예: 이름 없는 Modal)은 개발 모드 콘솔 경고로 알려요.
+
+- 조건은 `process.env.NODE_ENV === "production"` 형태를 그대로 써요. 소비자 번들러가 이 문자열을 치환해서 운영 빌드에서는 경고 코드가 빠져요. `typeof process` 검사로 감싸면 `process`가 없는 브라우저 번들에서 경고가 아예 사라지니 감싸지 않아요.
+- 문구는 `[harryk-ds] 컴포넌트명`으로 시작하고, 고치는 방법을 함께 적어요.
+- 같은 인스턴스에서는 한 번만 경고해요.
+- 쓰는 곳이 하나면 그 컴포넌트 파일 안에 두고, 두 번째 사용처가 생기면 `_internals/`로 옮겨요.
+
+---
+
 ## React 구현 패턴
 
 ### 1. forwardRef (Ref 전달)

@@ -9,6 +9,7 @@
 |---|---|---|
 | **UI 컴포넌트** — 행동·계약·접근성 | [testing-component.md](./testing-component.md) | `packages/ui/src/components/{name}/{name}.test.tsx` |
 | **디자인 토큰** — 생성물의 데이터 계약 | [testing-tokens.md](./testing-tokens.md) | `packages/ui/src/styles/tokens/colors.test.ts` |
+| **내부 유틸** — `_internals/`의 훅·유틸이 지키는 분기 규칙 | [testing-internals.md](./testing-internals.md) | `packages/ui/src/_internals/hooks/useScrollLock.test.ts` |
 | **Motion 컴포넌트** | 아직 없어요. 생기면 `testing-motion.md` 로 추가해요 | — |
 
 ---
