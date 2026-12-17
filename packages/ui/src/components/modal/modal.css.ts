@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 
-import { COLORS, FONT_WEIGHTS, getTypography, withOpacity } from "../../styles";
+import { COLORS, RADII, SPACING, withOpacity } from "../../styles";
 
 export const overlayStyle = style({
   position: "fixed",
@@ -28,8 +28,11 @@ export const modalContentBase = {
   flexDirection: "column",
   width: "calc(100% - 32px)",
   maxHeight: "90dvh",
+  boxSizing: "border-box",
+  padding: SPACING["lg"],
   backgroundColor: COLORS.white,
-  borderRadius: "8px",
+  border: `1px solid ${COLORS.lightGrey[600]}`,
+  borderRadius: RADII.xl,
   overflow: "hidden",
 } as const;
 
@@ -43,49 +46,27 @@ export const modalContentStyle = recipe({
   },
 });
 
+/**
+ * 영역(여백)과 글자색만 정해요. 글꼴·제목·닫기 버튼 배치는 사용처에서 children으로 직접 구성해요.
+ */
 export const modalHeaderStyle = style({
-  display: "flex",
   flexShrink: 0,
-  alignItems: "center",
-  justifyContent: "space-between",
-  padding: "20px 24px",
-  ...getTypography("lg"),
-  fontWeight: FONT_WEIGHTS.bold,
+  marginBottom: SPACING["2xs"],
   color: COLORS.black,
 });
 
-export const closeButtonStyle = style({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "32px",
-  height: "32px",
-  border: "none",
-  backgroundColor: "transparent",
-  cursor: "pointer",
-  color: COLORS.grey[600],
-  ...getTypography("md"),
-  borderRadius: "8px",
-
-  ":hover": {
-    backgroundColor: COLORS.lightGrey[300],
-  },
-});
-
+/** 영역(여백·스크롤)과 글자색만 정해요. 글꼴은 사용처에서 children으로 직접 구성해요. */
 export const modalBodyStyle = style({
   flex: 1,
   minHeight: 0,
   overflowY: "auto",
-  padding: "24px",
-  ...getTypography("md"),
-  color: COLORS.black,
+  marginBlock: SPACING["2xs"],
+  color: COLORS.grey[900],
 });
 
+/** 영역(여백)과 글자색만 정해요. 글꼴·버튼 정렬·간격은 사용처에서 children으로 직접 구성해요. */
 export const modalFooterStyle = style({
-  display: "flex",
   flexShrink: 0,
-  alignItems: "center",
-  justifyContent: "flex-end",
-  gap: "8px",
-  padding: "16px 24px",
+  marginTop: SPACING["lg"],
+  color: COLORS.black,
 });
