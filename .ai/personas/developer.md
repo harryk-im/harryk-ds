@@ -32,7 +32,18 @@
 
 - **Biome**: 프로젝트 공통 린트 및 포맷팅 규칙을 철저히 준수해주세요.
 - **JSDoc**: 구현 단계에서 명확한 JSDoc 주석을 작성하여 '문서화 페르소나'의 작업을 도와주세요. 상세 기준은 [../specs/documentation.md](../specs/documentation.md)을 참고해요.
-- **네이밍**: 파일명은 케밥 케이스(`kebab-case`), 컴포넌트/타입명은 파스칼 케이스(`PascalCase`)를 사용해요.
+- **네이밍**: 대상에 따라 표기법이 달라요.
+
+  | 대상 | 표기법 | 예시 |
+  |---|---|---|
+  | 폴더명 | `kebab-case` | `fade-in/`, `components/` |
+  | 내부 전용 폴더 | `_` 접두사 | `_internals/` |
+  | 컴포넌트 폴더 안 파일 | `kebab-case` + 역할 접미사 | `modal.tsx`, `modal.css.ts`, `fade-in.motion.ts` |
+  | 훅·유틸 파일 (`hooks/`, `_internals/`) | `camelCase`, 훅은 export 이름과 같게 | `useDisclosure.ts`, `overlayStack.ts` |
+  | 테스트 파일 | 대상 파일명 + `.test` | `modal.test.tsx`, `useScrollLock.test.ts` |
+  | 컴포넌트·타입명 | `PascalCase` | `ModalProps` |
+
+  공개 범위에 따른 폴더 규칙은 [../specs/ui.md](../specs/ui.md)의 "공개 범위" 절을 따라요.
 
 > **구현 후 검증**: 코드를 만든 뒤의 검증 게이트(lint·type-check·test·build)는 shared 페르소나인 [verifier](./verifier.md)가 담당해요.
 
