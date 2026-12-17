@@ -3,6 +3,12 @@ import type { modalSize } from "./modal.css";
 
 /**
  * Modal 컴포넌트의 Props예요.
+ *
+ * - 모달 이름은 `aria-labelledby`나 `aria-label`로 지정해주세요.
+ *   보이는 제목이 있으면 그 요소의 id를 `aria-labelledby`로 연결하는 것을 권장해요.
+ *   `aria-label`만 쓰면 보이는 제목을 고쳤을 때 이름이 따라 바뀌지 않아요.
+ * - 둘 다 없으면 개발 모드에서 콘솔 경고를 보여줘요.
+ * - 되돌릴 수 없는 작업의 확인처럼 즉각 응답이 필요한 경우 `role="alertdialog"`를 쓸 수 있어요.
  */
 export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
@@ -12,7 +18,11 @@ export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
 
   /**
    * 모달을 닫을 때 호출되는 함수예요.
-   * Overlay 클릭, ESC 키 입력 시에도 호출돼요.
+   * 바깥 영역 클릭과 Escape 입력 시에도 호출돼요.
+   *
+   * - 모달이 겹쳐 있으면 Escape는 가장 위의 모달만 닫아요.
+   * - 모달 안 요소가 Escape를 먼저 처리(`preventDefault`)했거나, 한글 조합 중이면 호출되지 않아요.
+   * - 모달 안에서 누른 채 바깥으로 끌어 놓은 경우는 바깥 클릭으로 보지 않아요.
    */
   onClose: () => void;
 
@@ -31,13 +41,11 @@ export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * Modal.Header 컴포넌트의 Props예요.
+ *
+ * children은 모달 이름이 되지 않아요. 제목을 이름으로 쓰려면 제목 요소의 id를
+ * Modal의 `aria-labelledby`로 연결해주세요. 제목 의미가 필요하면 `Heading`을 넣어주세요.
  */
 export interface ModalHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
-  /**
-   * 헤더 우측의 닫기(X) 버튼을 클릭했을 때 호출되는 함수예요.
-   * 이 prop이 없으면 닫기 버튼이 렌더링되지 않아요.
-   */
-  onClose?: () => void;
   children?: React.ReactNode;
 }
 

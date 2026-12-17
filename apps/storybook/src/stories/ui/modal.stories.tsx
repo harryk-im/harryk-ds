@@ -38,8 +38,13 @@ export const Default: Story = {
     return (
       <>
         <Button onClick={onOpen}>모달 열기</Button>
-        <Modal {...args} isOpen={isOpen} onClose={onClose}>
-          <Modal.Header onClose={onClose}>안내 메세지</Modal.Header>
+        <Modal
+          {...args}
+          isOpen={isOpen}
+          onClose={onClose}
+          aria-label="안내 메세지"
+        >
+          <Modal.Header>안내 메세지</Modal.Header>
           <Modal.Body>
             Harryk 디자인 시스템의 모달 컴포넌트예요. <br />
             Compound Component 패턴을 사용하여 Header, Body, Footer를 자유롭게
@@ -70,8 +75,13 @@ export const Small: Story = {
     return (
       <>
         <Button onClick={onOpen}>작은 모달 열기</Button>
-        <Modal {...args} isOpen={isOpen} onClose={onClose}>
-          <Modal.Header onClose={onClose}>삭제 확인</Modal.Header>
+        <Modal
+          {...args}
+          isOpen={isOpen}
+          onClose={onClose}
+          aria-label="삭제 확인"
+        >
+          <Modal.Header>삭제 확인</Modal.Header>
           <Modal.Body>정말로 삭제하시겠습니까?</Modal.Body>
           <Modal.Footer>
             <Button color="grey" variant="weak" onClick={onClose} size="sm">
@@ -100,8 +110,13 @@ export const Medium: Story = {
     return (
       <>
         <Button onClick={onOpen}>중간 모달 열기</Button>
-        <Modal {...args} isOpen={isOpen} onClose={onClose}>
-          <Modal.Header onClose={onClose}>설정 변경</Modal.Header>
+        <Modal
+          {...args}
+          isOpen={isOpen}
+          onClose={onClose}
+          aria-label="설정 변경"
+        >
+          <Modal.Header>설정 변경</Modal.Header>
           <Modal.Body>
             알림 설정을 변경하시겠습니까? <br />이 변경사항은 모든 기기에 즉시
             적용됩니다.
@@ -131,8 +146,13 @@ export const Large: Story = {
     return (
       <>
         <Button onClick={onOpen}>큰 모달 열기</Button>
-        <Modal {...args} isOpen={isOpen} onClose={onClose}>
-          <Modal.Header onClose={onClose}>이용 약관</Modal.Header>
+        <Modal
+          {...args}
+          isOpen={isOpen}
+          onClose={onClose}
+          aria-label="이용 약관"
+        >
+          <Modal.Header>이용 약관</Modal.Header>
           <Modal.Body>
             <div>
               제 1 조 (목적) <br />이 약관은 harryk-ds이(가) 제공하는 서비스의
